@@ -102,6 +102,9 @@ export const useStore = create<StoreState>()(
     }),
     {
       name: "amrutang-store",
+      // Defer rehydration from localStorage until after mount so SSR HTML and
+      // the first client render match (prevents hydration mismatches).
+      skipHydration: true,
       partialize: (state) => ({
         cart: state.cart,
         wishlist: state.wishlist,
@@ -111,3 +114,13 @@ export const useStore = create<StoreState>()(
     }
   )
 );
+
+/**
+ * Call once on the client (inside useEffect) after mount to load persisted
+ * state from localStorage. Safe to call repeatedly.
+ */
+export function hydrateStore() {
+  if (typeof window !== "undefined") {
+    useStore.persist.rehydrate();
+  }
+}

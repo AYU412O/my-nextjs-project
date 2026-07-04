@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Instagram, ArrowRight, Mail, Send, Check } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
+import { routeHref } from "@/lib/router";
 import { BrandLogo } from "./brand-logo";
 import { toast } from "sonner";
 
@@ -127,48 +128,48 @@ const footerLinks = {
     title: "Shop",
     titleHi: "खरीदें",
     links: [
-      { label: "Immunity & Vitality", labelHi: "रोग प्रतिरोधक क्षमता" },
-      { label: "Digestive Wellness", labelHi: "पाचन स्वास्थ्य" },
-      { label: "Mind & Memory", labelHi: "मन और स्मृति" },
-      { label: "Skin & Hair", labelHi: "त्वचा और केश" },
-      { label: "Best Sellers", labelHi: "बेस्टसेलर" },
-      { label: "Gift Cards", labelHi: "गिफ्ट कार्ड" },
+      { label: "All Products", labelHi: "सभी उत्पाद", href: "/shop" },
+      { label: "Immunity", labelHi: "रोग प्रतिरोधक", href: "/categories/immunity" },
+      { label: "Skin & Hair", labelHi: "त्वचा और केश", href: "/categories/skin-care" },
+      { label: "Best Sellers", labelHi: "बेस्टसेलर", href: "/categories/best-sellers" },
+      { label: "New Arrivals", labelHi: "नई आवक", href: "/categories/new-arrivals" },
+      { label: "Offers & Deals", labelHi: "ऑफर", href: "/categories/offers" },
     ],
   },
   about: {
     title: "Company",
     titleHi: "कंपनी",
     links: [
-      { label: "Our Story", labelHi: "हमारी कहानी" },
-      { label: "Our Philosophy", labelHi: "हमारा दर्शन" },
-      { label: "Our Experts", labelHi: "हमारे विशेषज्ञ" },
-      { label: "Manufacturing", labelHi: "निर्माण" },
-      { label: "Certifications", labelHi: "प्रमाणपत्र" },
-      { label: "Careers", labelHi: "करियर" },
+      { label: "Our Story", labelHi: "हमारी कहानी", href: "/about" },
+      { label: "Our Ingredients", labelHi: "हमारी सामग्री", href: "/ingredients" },
+      { label: "Wellness Journal", labelHi: "जर्नल", href: "/blog" },
+      { label: "Customer Reviews", labelHi: "समीक्षाएँ", href: "/testimonials" },
+      { label: "FAQs", labelHi: "प्रश्न", href: "/faq" },
+      { label: "Contact Us", labelHi: "संपर्क करें", href: "/contact" },
     ],
   },
   support: {
     title: "Support",
     titleHi: "सहायता",
     links: [
-      { label: "Contact Us", labelHi: "संपर्क करें" },
-      { label: "Track Order", labelHi: "ऑर्डर ट्रैक करें" },
-      { label: "Shipping Policy", labelHi: "शिपिंग नीति" },
-      { label: "Returns & Refunds", labelHi: "रिटर्न और रिफंड" },
-      { label: "FAQs", labelHi: "अक्सर पूछे जाने वाले प्रश्न" },
-      { label: "Subscribe & Save", labelHi: "सब्सक्राइब और बचाएं" },
+      { label: "My Account", labelHi: "मेरा खाता", href: "/account" },
+      { label: "Track Order", labelHi: "ऑर्डर ट्रैक", href: "/track-order" },
+      { label: "Wishlist", labelHi: "इच्छा सूची", href: "/wishlist" },
+      { label: "Shopping Cart", labelHi: "कार्ट", href: "/cart" },
+      { label: "Shipping Policy", labelHi: "शिपिंग नीति", href: "/policies/shipping-policy" },
+      { label: "Returns & Refunds", labelHi: "रिटर्न और रिफंड", href: "/policies/return-policy" },
     ],
   },
   legal: {
     title: "Legal",
     titleHi: "कानूनी",
     links: [
-      { label: "Privacy Policy", labelHi: "गोपनीयता नीति" },
-      { label: "Terms & Conditions", labelHi: "नियम और शर्तें" },
-      { label: "Refund Policy", labelHi: "रिफंड नीति" },
-      { label: "Cookie Policy", labelHi: "कुकी नीति" },
-      { label: "Disclaimer", labelHi: "अस्वीकरण" },
-      { label: "GST Invoices", labelHi: "जीएसटी चालान" },
+      { label: "Privacy Policy", labelHi: "गोपनीयता नीति", href: "/policies/privacy-policy" },
+      { label: "Terms & Conditions", labelHi: "नियम और शर्तें", href: "/policies/terms-conditions" },
+      { label: "Refund Policy", labelHi: "रिफंड नीति", href: "/policies/refund-policy" },
+      { label: "Return Policy", labelHi: "रिटर्न नीति", href: "/policies/return-policy" },
+      { label: "Cookie Policy", labelHi: "कुकी नीति", href: "/policies/cookie-policy" },
+      { label: "Disclaimer", labelHi: "अस्वीकरण", href: "/policies/disclaimer" },
     ],
   },
 };
@@ -225,7 +226,7 @@ export function Footer() {
               <ul className="space-y-2.5">
                 {section.links.map((l) => (
                   <li key={l.label}>
-                    <a href="#" className="text-sm text-[#dce8d5]/70 hover:text-[#c8a44d] transition-colors">
+                    <a href={routeHref((l as any).href)} className="text-sm text-[#dce8d5]/70 hover:text-[#c8a44d] transition-colors">
                       {t(l.label, l.labelHi)}
                     </a>
                   </li>

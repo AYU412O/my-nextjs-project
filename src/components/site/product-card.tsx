@@ -3,14 +3,17 @@
 import { Heart, Eye, ShoppingBag, Star, Check, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { useStore } from "@/lib/store";
+import { useMounted } from "@/lib/use-mounted";
+import { routeHref } from "@/lib/router";
 import type { Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { language, toggleWishlist, isWishlisted, addToCart, setQuickView, addRecentlyViewed } = useStore();
+  const mounted = useMounted();
   const t = (en: string, hi: string) => (language === "hi" ? hi : en);
-  const wished = isWishlisted(product.id);
+  const wished = mounted ? isWishlisted(product.id) : false;
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
   const handleAdd = (e: React.MouseEvent) => {
@@ -110,11 +113,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       {/* Body */}
       <div className="flex flex-col flex-1 p-4">
         <p className="text-[11px] font-medium text-[#4c8c4a] uppercase tracking-wide">{t(product.category, product.categoryHi)}</p>
-        <button onClick={handleQuickView} className="text-left mt-1">
+        <a href={routeHref(`/product/${product.id}`)} onClick={(e) => { e.stopPropagation(); addRecentlyViewed(product.id); }} className="text-left mt-1 block">
           <h3 className="font-serif text-[17px] leading-snug text-[#2a2419] group-hover:text-[#4c8c4a] transition-colors line-clamp-2">
             {product.name}
           </h3>
-        </button>
+        </a>
         <p className="font-devanagari text-xs text-[#7a6f5c] mt-0.5">{product.nameHi}</p>
 
         <p className="text-xs text-[#5a5142] mt-2 line-clamp-2 leading-relaxed flex-1">{product.shortDesc}</p>
