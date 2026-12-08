@@ -6,23 +6,23 @@ import { Footer } from "@/components/site/footer";
 import { CartDrawer } from "@/components/site/cart-drawer";
 import { QuickView } from "@/components/site/quick-view";
 import { SearchOverlay, FloatingButtons } from "@/components/site/search";
-import { HomePage } from "@/pages/home";
-import { AboutPage } from "@/pages/about";
-import { ShopPage } from "@/pages/shop";
-import { CategoryPage } from "@/pages/category";
-import { ProductDetailPage } from "@/pages/product-detail";
-import { IngredientsHubPage } from "@/pages/ingredients-hub";
-import { IngredientDetailPage } from "@/pages/ingredient-detail";
-import { BlogPage } from "@/pages/blog";
-import { ContactPage } from "@/pages/contact";
-import { TestimonialsPage } from "@/pages/testimonials";
-import { FAQPage } from "@/pages/faq-page";
-import { CartPage } from "@/pages/cart";
-import { CheckoutPage } from "@/pages/checkout";
-import { WishlistPage } from "@/pages/wishlist";
-import { TrackOrderPage } from "@/pages/track-order";
-import { AccountPage } from "@/pages/account";
-import { PolicyPage } from "@/pages/policy";
+import { HomePage } from "@/components/pages/home";
+import { AboutPage } from "@/components/pages/about";
+import { ShopPage } from "@/components/pages/shop";
+import { CategoryPage } from "@/components/pages/category";
+import { ProductDetailPage } from "@/components/pages/product-detail";
+import { IngredientsHubPage } from "@/components/pages/ingredients-hub";
+import { IngredientDetailPage } from "@/components/pages/ingredient-detail";
+import { BlogPage } from "@/components/pages/blog";
+import { ContactPage } from "@/components/pages/contact";
+import { TestimonialsPage } from "@/components/pages/testimonials";
+import { FAQPage } from "@/components/pages/faq-page";
+import { CartPage } from "@/components/pages/cart";
+import { CheckoutPage } from "@/components/pages/checkout";
+import { WishlistPage } from "@/components/pages/wishlist";
+import { TrackOrderPage } from "@/components/pages/track-order";
+import { AccountPage } from "@/components/pages/account";
+import { PolicyPage } from "@/components/pages/policy";
 
 export default function Home() {
   const [route] = useHashRoute();
@@ -65,3 +65,5 @@ export default function Home() {
     </div>
   );
 }
+
+
